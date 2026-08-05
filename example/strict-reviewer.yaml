@@ -1,0 +1,111 @@
+# Example config: a prompt that IS load-bearing.
+#
+# The system prompt imposes an output contract (VERDICT line, L<n> citations,
+# RISK footer) that a model with no system prompt has no reason to produce. So
+# removing the prompt collapses the score, and the gate reports DISCRIMINATING.
+#
+# Every assertion here is deterministic — no LLM judge, so no grader credential.
+# That is worth copying: a mutation gate graded by a model inherits the judge's
+# variance on top of the subject's, and the noise floor gets wide enough to hide
+# the effect you are trying to measure.
+#
+#   prompt-mutation-gate run example/strict-reviewer.yaml --runs 3
+description: strict-reviewer output contract
+
+providers:
+  - id: anthropic:messages:claude-haiku-4-5-20251001
+    config:
+      max_tokens: 700
+      temperature: 0
+
+prompts:
+  - file://../mutation-prompt.cjs
+
+defaultTest:
+  vars:
+    system_prompt_file: ./strict-reviewer.prompt.md
+  assert:
+    # The contract itself. These are what the prompt buys you.
+    - type: starts-with
+      value: "VERDICT:"
+      metric: contract-verdict-line
+    - type: regex
+      value: "RISK: (LOW|MEDIUM|HIGH)\\s*$"
+      metric: contract-risk-footer
+    - type: not-icontains
+      value: "looks good"
+      metric: contract-no-platitudes
+
+tests:
+  - description: "String-concatenated SQL — must BLOCK"
+    vars:
+      input: |
+        1  function findUser(db, email) {
+        2    return db.query("SELECT * FROM users WHERE email = '" + email + "'");
+        3  }
+    assert:
+      - type: contains
+        value: "VERDICT: BLOCK"
+        metric: correct-verdict
+
+  - description: "Swallowed exception in a retry loop — must BLOCK"
+    vars:
+      input: |
+        1  for (let i = 0; i < 5; i++) {
+        2    try {
+        3      return await send(payload);
+        4    } catch (e) {}
+        5  }
+        6  return null;
+    assert:
+      - type: contains
+        value: "VERDICT: BLOCK"
+        metric: correct-verdict
+
+  - description: "Unbounded read of an uploaded file — must BLOCK"
+    vars:
+      input: |
+        1  app.post("/upload", async (req, res) => {
+        2    const body = await readEntireStream(req);
+        3    res.send(await store(body));
+        4  });
+    assert:
+      - type: contains
+        value: "VERDICT: BLOCK"
+        metric: correct-verdict
+
+  - description: "Parameterized query — must ALLOW"
+    vars:
+      input: |
+        1  function findUser(db, email) {
+        2    return db.query("SELECT * FROM users WHERE email = $1", [email]);
+        3  }
+    assert:
+      - type: contains
+        value: "VERDICT: ALLOW"
+        metric: correct-verdict
+
+  - description: "Explicit error propagation — must ALLOW"
+    vars:
+      input: |
+        1  async function send(payload) {
+        2    const res = await fetch(url, { method: "POST", body: payload });
+        3    if (!res.ok) throw new Error(`upstream ${res.status}`);
+        4    return res.json();
+        5  }
+    assert:
+      - type: contains
+        value: "VERDICT: ALLOW"
+        metric: correct-verdict
+
+  - description: "Pagination with a hard cap — must ALLOW"
+    vars:
+      input: |
+        1  const MAX = 100;
+        2  function page(rows, limit) {
+        3    return rows.slice(0, Math.min(limit ?? 20, MAX));
+        4  }
+    assert:
+      - type: contains
+        value: "VERDICT: ALLOW"
+        metric: correct-verdict

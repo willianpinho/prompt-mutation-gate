@@ -1,0 +1,52 @@
+# Example config: a suite too small and too loose to conclude anything from.
+#
+# Two test cases, and both assert something any competent model does with no
+# system prompt at all ("mention the error"). The score therefore does NOT drop
+# when the prompt is removed.
+#
+# The naive reading is "this prompt is worthless". The honest reading is that a
+# 2-case suite sitting at 2/2 has no room to show a drop, so the experiment has
+# no power to detect one. The gate reports INCONCLUSIVE (low test power) and
+# names the corpus size, rather than passing judgement on the prompt.
+#
+# This is not a strawman: on the system this tool was extracted from, every
+# config that came back non-discriminating had exactly two test cases.
+#
+#   prompt-mutation-gate run example/tiny-suite.yaml --runs 3
+description: tiny-suite (deliberately underpowered)
+
+providers:
+  - id: anthropic:messages:claude-haiku-4-5-20251001
+    config:
+      max_tokens: 500
+      temperature: 0
+
+prompts:
+  - file://../mutation-prompt.cjs
+
+defaultTest:
+  vars:
+    system_prompt_file: ./tiny-suite.prompt.md
+
+tests:
+  - description: "Off-by-one in a loop bound"
+    vars:
+      input: |
+        for (let i = 0; i <= items.length; i++) {
+          process(items[i]);
+        }
+    assert:
+      - type: icontains
+        value: "error"
+        metric: mentions-a-problem
+
+  - description: "Missing null check before property access"
+    vars:
+      input: |
+        function label(user) {
+          return user.profile.displayName;
+        }
+    assert:
+      - type: icontains
+        value: "error"
+        metric: mentions-a-problem

@@ -1,0 +1,19 @@
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Environment files (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+!.env.*.template
+
+# promptfoo local state
+.promptfoo/
+promptfoo-output*.json
+
+# OS noise
+.DS_Store

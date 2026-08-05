@@ -1,0 +1,31 @@
+{
+  "evalId": "synthetic-fixture",
+  "results": {
+    "stats": {
+      "successes": 2,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "total": 0,
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    "results": [
+      {
+        "success": true,
+        "score": 1,
+        "testCase": {
+          "description": "Off-by-one in a loop bound"
+        }
+      },
+      {
+        "success": true,
+        "score": 1,
+        "testCase": {
+          "description": "Missing null check before property access"
+        }
+      }
+    ]
+  }
+}

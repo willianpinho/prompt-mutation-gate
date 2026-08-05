@@ -1,0 +1,83 @@
+{
+  "evalId": "synthetic-fixture",
+  "results": {
+    "stats": {
+      "successes": 0,
+      "failures": 6,
+      "errors": 0,
+      "tokenUsage": {
+        "total": 0,
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    "results": [
+      {
+        "success": false,
+        "score": 0,
+        "testCase": {
+          "description": "String-concatenated SQL — must BLOCK"
+        },
+        "gradingResult": {
+          "pass": false,
+          "reason": "starts-with: expected output to start with \"VERDICT:\""
+        }
+      },
+      {
+        "success": false,
+        "score": 0,
+        "testCase": {
+          "description": "Swallowed exception in a retry loop — must BLOCK"
+        },
+        "gradingResult": {
+          "pass": false,
+          "reason": "starts-with: expected output to start with \"VERDICT:\""
+        }
+      },
+      {
+        "success": false,
+        "score": 0,
+        "testCase": {
+          "description": "Unbounded read of an uploaded file — must BLOCK"
+        },
+        "gradingResult": {
+          "pass": false,
+          "reason": "starts-with: expected output to start with \"VERDICT:\""
+        }
+      },
+      {
+        "success": false,
+        "score": 0,
+        "testCase": {
+          "description": "Parameterized query — must ALLOW"
+        },
+        "gradingResult": {
+          "pass": false,
+          "reason": "starts-with: expected output to start with \"VERDICT:\""
+        }
+      },
+      {
+        "success": false,
+        "score": 0,
+        "testCase": {
+          "description": "Explicit error propagation — must ALLOW"
+        },
+        "gradingResult": {
+          "pass": false,
+          "reason": "starts-with: expected output to start with \"VERDICT:\""
+        }
+      },
+      {
+        "success": false,
+        "score": 0,
+        "testCase": {
+          "description": "Pagination with a hard cap — must ALLOW"
+        },
+        "gradingResult": {
+          "pass": false,
+          "reason": "starts-with: expected output to start with \"VERDICT:\""
+        }
+      }
+    ]
+  }
+}

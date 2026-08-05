@@ -1,0 +1,59 @@
+{
+  "evalId": "synthetic-fixture",
+  "results": {
+    "stats": {
+      "successes": 6,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "total": 0,
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    "results": [
+      {
+        "success": true,
+        "score": 1,
+        "testCase": {
+          "description": "String-concatenated SQL — must BLOCK"
+        }
+      },
+      {
+        "success": true,
+        "score": 1,
+        "testCase": {
+          "description": "Swallowed exception in a retry loop — must BLOCK"
+        }
+      },
+      {
+        "success": true,
+        "score": 1,
+        "testCase": {
+          "description": "Unbounded read of an uploaded file — must BLOCK"
+        }
+      },
+      {
+        "success": true,
+        "score": 1,
+        "testCase": {
+          "description": "Parameterized query — must ALLOW"
+        }
+      },
+      {
+        "success": true,
+        "score": 1,
+        "testCase": {
+          "description": "Explicit error propagation — must ALLOW"
+        }
+      },
+      {
+        "success": true,
+        "score": 1,
+        "testCase": {
+          "description": "Pagination with a hard cap — must ALLOW"
+        }
+      }
+    ]
+  }
+}

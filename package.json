@@ -1,0 +1,53 @@
+{
+  "name": "prompt-mutation-gate",
+  "version": "0.1.0",
+  "description": "Does your agent's system prompt actually do anything? Runs a promptfoo eval twice — once with the prompt, once with a trivial one — and reports whether the score drops.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "prompt-mutation-gate": "bin/cli.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./mutation-prompt.cjs": "./mutation-prompt.cjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "mutation-prompt.cjs",
+    "example",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "example": "node bin/cli.js run example/strict-reviewer.yaml example/tiny-suite.yaml --replay example/fixtures --runs 3",
+    "example:noise": "node bin/cli.js noise example/strict-reviewer.yaml example/tiny-suite.yaml --replay example/fixtures --runs 3",
+    "example:live": "node bin/cli.js run example/strict-reviewer.yaml example/tiny-suite.yaml --runs 3",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "promptfoo",
+    "eval",
+    "evals",
+    "llm",
+    "prompt-engineering",
+    "mutation-testing",
+    "system-prompt",
+    "agents"
+  ],
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "peerDependencies": {
+    "promptfoo": ">=0.100.0"
+  },
+  "peerDependenciesMeta": {
+    "promptfoo": {
+      "optional": true
+    }
+  }
+}
